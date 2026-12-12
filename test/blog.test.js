@@ -44,6 +44,7 @@ for (const href of [...pages, site.url + "404.html"]) {
   test(href, () => {
     const $ = load(readFileSync(file(new URL(href)), "utf8"));
     assert.equal($("h1").length, 1);
+    assert.equal($("head meta[name='google-site-verification'][content]").length, href === site.url ? 1 : 0);
     assert.equal($(".brand").text().trim().replace(/\s+/g, " "), site.title);
     assert.equal($(".brand").attr("href"), base.pathname);
     assert.ok($("title").text().endsWith(site.title));

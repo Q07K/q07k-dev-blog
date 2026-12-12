@@ -9,6 +9,7 @@
   <title>{{ fullTitle | escape }}</title>
   <meta name="description" content="{{ description | escape }}">
   <meta name="author" content="{{ site.author }}">
+  {% if page.url == "/" %}<meta name="google-site-verification" content="4wKKUukii7RAtcVjzkOVLx2ZSWK0a1Y34Rjy1J2HJ_I" />{% endif %}
   {% if noindex %}<meta name="robots" content="noindex">{% else %}
   <link rel="canonical" href="{{ page.url | absolute }}">
   <meta property="og:type" content="{{ 'article' if topics else 'website' }}">
