@@ -1,0 +1,44 @@
+---
+layout: base.njk
+eleventyComputed:
+  title: "{{ site.title }}"
+description: 개발하며 만난 문제와 해결 과정, 기술을 선택한 근거를 기록합니다.
+---
+{% from "icons.njk" import icon %}
+<section class="hero">
+  <div class="intro">
+    <div class="prompt" lang="en"><b>&gt;_</b> Hello, World!</div>
+    <h1>Q07K의 개발 노트</h1>
+    <p>개발하며 만난 문제와 선택의 근거를 기록합니다.</p>
+    <div class="social">
+      <a href="{{ site.profile }}">{{ icon("github", 18) }} GitHub</a>
+      <a href="{{ '/feed.xml' | url }}">{{ icon("rss", 16) }} RSS</a>
+    </div>
+  </div>
+</section>
+<section aria-label="최근 글">
+  <div class="heading">
+    <h2>최근 글 <span>{{ collections.articles | length }}</span></h2>
+    {% if collections.articles.length %}
+    <div class="views" hidden>
+      <button data-view="list" aria-label="목록 보기" aria-pressed="true">{{ icon("list") }}</button>
+      <button data-view="grid" aria-label="격자 보기" aria-pressed="false">{{ icon("grid", 19) }}</button>
+    </div>
+    {% endif %}
+  </div>
+  <div id="posts">
+    {% for post in collections.articles %}
+    <article class="entry">
+      <img src="{{ ('/assets/' + post.data.image) | url }}" width="720" height="469" alt="" {% if loop.index > 2 %}loading="lazy"{% endif %}>
+      <div>
+        <div class="meta"><time datetime="{{ post.date | day }}">{{ post.date | displayDate }}</time><i></i>{{ icon("clock", 14) }} {{ post.rawInput | minutes }}분 읽기</div>
+        <h3><a href="{{ post.url | url }}">{{ post.data.title | escape }}</a></h3>
+        <p>{{ post.data.description | escape }}</p>
+        {% set topics = post.data.topics %}{% include "taglinks.njk" %}
+      </div>
+    </article>
+    {% else %}
+    <p class="empty">아직 발행한 글이 없습니다.</p>
+    {% endfor %}
+  </div>
+</section>

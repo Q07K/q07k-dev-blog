@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+{% from "icons.njk" import icon %}
+<article class="reading">
+  <a class="back" href="{{ '/' | url }}">{{ icon("back", 16) }} 전체 글</a>
+  <h1>{{ title | escape }}</h1>
+  <div class="meta">
+    <a rel="author" href="{{ site.profile }}">{{ site.author }}</a><i></i>
+    <time datetime="{{ page.date | day }}">{{ page.date | displayDate }}</time>
+    {% if updated %}<i></i><time datetime="{{ updated | day }}">{{ updated | displayDate }} 수정</time>{% endif %}
+  </div>
+  {% include "taglinks.njk" %}
+  <p class="summary">{{ description | escape }}</p>
+  <div class="prose">{{ content | safe }}</div>
+  <a class="back" href="{{ '/' | url }}">{{ icon("back", 16) }} 전체 글</a>
+</article>

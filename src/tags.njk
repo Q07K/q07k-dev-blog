@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: 태그
+description: 태그별로 Q07K의 기술 블로그 글을 찾아봅니다.
+---
+<section class="reading">
+  <h1>태그</h1>
+  {% set groups = collections.articles | byTopic %}
+  {% if groups.length %}
+  <div class="tags">
+    {% for group in groups %}<a href="#{{ group.name | tagId | urlencode }}">{{ group.name | escape }} · {{ group.articles | length }}</a>{% endfor %}
+  </div>
+  {% for group in groups %}
+  <section class="group" id="{{ group.name | tagId | escape }}">
+    <h2>{{ group.name | escape }}</h2>
+    {% for post in group.articles %}
+    <a href="{{ post.url | url }}">{{ post.data.title | escape }}<small>{{ post.date | displayDate }}</small></a>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  {% else %}
+  <p class="empty">첫 글을 발행하면 여기에 태그가 표시됩니다.</p>
+  {% endif %}
+</section>

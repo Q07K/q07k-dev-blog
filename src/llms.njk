@@ -1,0 +1,17 @@
+---
+permalink: llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.title }}
+
+> Q07K의 한국어 기술 블로그입니다. 각 글에서 요약, 발행일, 본문과 참고 자료를 확인할 수 있습니다.
+
+## 기술 글
+{% for post in collections.articles %}
+- [{{ post.data.title }}]({{ post.url | absolute }}) — {{ post.data.description }}
+{% endfor %}
+## 탐색
+
+- [블로그 소개]({{ '/about/' | absolute }})
+- [태그별 글 목록]({{ '/tags/' | absolute }})
+- [사이트맵]({{ '/sitemap.xml' | absolute }})

@@ -1,0 +1,62 @@
+{% from "icons.njk" import icon -%}
+{% set image = image or "cover.webp" -%}
+{% set fullTitle = title if page.url == "/" else title + " · " + site.title -%}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ fullTitle | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="author" content="{{ site.author }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}
+  <link rel="canonical" href="{{ page.url | absolute }}">
+  <meta property="og:type" content="{{ 'article' if topics else 'website' }}">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ fullTitle | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute }}">
+  <meta property="og:image" content="{{ ('/assets/' + image) | absolute }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{ {page: page, title: title, description: description, updated: updated, topics: topics, image: image} | schema | safe }}</script>
+  {% endif %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | url }}">
+  <link rel="icon" href="{{ '/assets/avatar.png' | url }}" type="image/png">
+  <link rel="stylesheet" href="{{ '/fonts/pretendard.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+  <script>try { if (localStorage.getItem("q07k-theme") === "dark") document.documentElement.dataset.theme = "dark" } catch {}</script>
+  <script src="{{ '/assets/blog.js' | url }}" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="{{ '/' | url }}" aria-label="{{ site.title }} 홈">
+        <img src="{{ '/assets/avatar.png' | url }}" alt="" width="40" height="40">
+        <span lang="en">Q07K<span class="brand-domain">.dev</span></span>
+        <span class="brand-product" lang="en">Blog</span>
+      </a>
+      <nav aria-label="주 메뉴">
+        {% for href, name in {"/": "홈", "/tags/": "태그", "/about/": "소개"} %}
+        <a href="{{ href | url }}" {% if page.url == href %}aria-current="page"{% endif %}>{{ name }}</a>
+        {% endfor %}
+      </nav>
+      <div class="actions" hidden>
+        <button id="search" aria-label="글 검색" title="검색 (Ctrl + K)">{{ icon("search", 22) }}</button>
+        <button id="theme" aria-label="다크 모드"><span class="moon">{{ icon("moon", 21) }}</span><span class="sun">{{ icon("sun", 22) }}</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">{{ content | safe }}</main>
+  <footer class="wrap"><span>© {{ site.title }}</span><a href="{{ site.profile }}">GitHub</a><a href="{{ '/feed.xml' | url }}">RSS</a></footer>
+  <dialog aria-label="글 검색">
+    <form method="dialog">{{ icon("search") }}<input type="search" aria-label="검색어" placeholder="제목, 요약, 태그로 검색" autofocus><button aria-label="검색 닫기">{{ icon("close") }}</button></form>
+    <div class="results">
+      {% for post in collections.articles %}
+      <a href="{{ post.url | url }}" data-text="{{ post.data.description | escape }} {{ post.data.topics | join(' ') | escape }}">{{ post.data.title | escape }}<small>{{ post.date | displayDate }}</small></a>
+      {% endfor %}
+      <p role="status" hidden>검색 결과가 없습니다.</p>
+    </div>
+  </dialog>
+</body>
+</html>
