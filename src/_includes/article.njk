@@ -15,3 +15,10 @@ layout: base.njk
   <div class="prose">{{ content | safe }}</div>
   <a class="back" href="{{ '/' | url }}">{{ icon("back", 16) }} 전체 글</a>
 </article>
+{% if site.comments %}
+<section class="comments" aria-label="댓글" data-site="{{ site.url }}" hidden>
+  <div class="giscus" id="comments">
+    <a href="https://github.com/Q07K/q07k-dev-blog/discussions">GitHub에서 토론 보기</a>
+  </div>
+</section>
+{% endif %}

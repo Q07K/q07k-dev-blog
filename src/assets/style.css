@@ -114,6 +114,8 @@ nav [aria-current]::after { content: ""; position: absolute; bottom: -1px; width
 footer { color: var(--muted); gap: 20px; font-size: 14px; padding: 40px 0 }
 footer span { margin-right: auto }
 .reading { max-width: 740px; margin: 56px auto 80px }
+.comments { max-width: 740px; margin: 0 auto 40px; border-top: 1px solid var(--line); padding-top: 28px }
+.comments a { color: var(--accent) }
 .profile { float: right; width: min(28%, 144px); margin: 0 0 20px 24px }
 .reading h1 { font-size: clamp(30px,4vw,42px); line-height: 1.25; letter-spacing: -.045em; margin: 28px 0 20px }
 .back { gap: 7px; color: var(--accent); font-weight: 650; width: fit-content }

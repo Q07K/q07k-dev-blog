@@ -44,6 +44,14 @@ for (const href of [...pages, site.url + "404.html"]) {
   test(href, () => {
     const $ = load(readFileSync(file(new URL(href)), "utf8"));
     assert.equal($("h1").length, 1);
+    const analytics = $("script[src$='/analytics.js']");
+    const measured = site.measurementId && !["404.html", "posts/test/"].includes(href.slice(site.url.length));
+    assert.equal(analytics.length, measured ? 1 : 0);
+    if (measured) {
+      assert.equal(analytics.attr("data-id"), site.measurementId);
+      assert.equal(analytics.attr("data-site"), site.url);
+    }
+    assert.equal($(".comments[hidden] .giscus").length, site.comments && articles.includes(href) ? 1 : 0);
     assert.equal($("head meta[name='google-site-verification'][content]").length, href === site.url ? 1 : 0);
     assert.equal($(".brand").text().trim().replace(/\s+/g, " "), site.title);
     assert.equal($(".brand").attr("href"), base.pathname);

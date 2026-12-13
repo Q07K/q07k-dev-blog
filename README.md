@@ -44,6 +44,14 @@ image: folder.webp
 
 [저장소의 Pages 설정](https://github.com/Q07K/q07k-dev-blog/settings/pages)에서 **Source → GitHub Actions**를 선택합니다. 이후 `main`에 푸시하면 [배포 워크플로](.github/workflows/pages.yml)가 검사를 통과한 `_site/`만 게시합니다.
 
+## 방문 분석과 댓글
+
+[Actions 변수](https://github.com/Q07K/q07k-dev-blog/settings/variables/actions)를 변경하면 다음 Pages 빌드부터 적용됩니다. 즉시 반영하려면 Publish blog 워크플로를 수동 실행하세요.
+
+- `GA4_MEASUREMENT_ID`에 웹 스트림의 `G-` 측정 ID를 넣습니다. 향상된 측정 외에 본문의 코드 복사(`code_copy`)와 다른 글 링크 클릭(`related_post_click`, 경로는 `post_path`)을 집계합니다. 404와 발행 테스트 글(`/posts/test/`), Giscus 로그인에서 돌아온 페이지는 제외합니다.
+- `GISCUS_ENABLED`가 `true`이면 글 하단에서 Giscus를 불러옵니다. 댓글은 Announcements 카테고리에서 글의 주소 경로로 구분하므로 발행 후 파일 이름을 변경하면 연결이 달라집니다.
+- 변수를 비우면 해당 기능이 꺼집니다. 로컬 미리보기에서는 두 서비스 모두 호출하지 않습니다. 저장소를 바꿀 때는 Giscus 앱 설치와 `src/assets/blog.js`의 저장소 및 카테고리 ID를 확인하세요.
+
 ## 검색 설정
 
 사이트 주소가 바뀌면 [사이트 설정](src/_data/site.js)의 `url`을 끝에 슬래시가 붙은 주소로 수정합니다. 이 값으로 내부 경로와 대표 주소, 공유 이미지 링크를 계산합니다.

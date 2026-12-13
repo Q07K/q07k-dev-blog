@@ -27,6 +27,9 @@
   <link rel="stylesheet" href="{{ '/fonts/pretendard.css' | url }}">
   <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
   <script>try { if (localStorage.getItem("q07k-theme") === "dark") document.documentElement.dataset.theme = "dark" } catch {}</script>
+  {% if site.measurementId and not noindex and page.url != "/posts/test/" %}
+  <script src="{{ '/assets/analytics.js' | url }}" data-site="{{ site.url }}" data-id="{{ site.measurementId }}" defer></script>
+  {% endif %}
   <script src="{{ '/assets/blog.js' | url }}" defer></script>
 </head>
 <body>
