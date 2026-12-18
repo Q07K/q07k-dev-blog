@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
 import site from "../src/_data/site.js";
+import { iconPaths } from "../icons.js";
 
 const base = new URL(site.url);
 const xml = file => load(readFileSync("_site/" + file, "utf8"), { xml: true });
@@ -10,6 +11,19 @@ const sitemap = xml("sitemap.xml");
 const rss = xml("feed.xml");
 const pages = sitemap("loc").toArray().map(el => sitemap(el).text());
 const articles = rss("item guid").toArray().map(el => rss(el).text());
+
+test("범용 아이콘은 같은 SVG 틀을 쓰고 GitHub 로고는 채움을 유지", () => {
+  for (const name of ["search", "moon", "sun", "rss", "list", "grid", "clock", "close", "back"]) {
+    const paths = load(iconPaths(name), { xml: true });
+    assert.ok(paths("path, circle, rect").length, name);
+    assert.equal(paths("svg, [stroke-width], [stroke], [fill]").length, 0, name);
+  }
+  assert.throws(() => iconPaths("unknown"), /Unknown icon/);
+  const home = load(readFileSync("_site/index.html", "utf8"));
+  assert.equal(home("#search svg.ui-icon[aria-hidden=true] path").length, 1);
+  assert.equal(home(".social path[fill=currentColor][stroke=none]").length, 1);
+  assert.ok(existsSync("_site/licenses/lucide.txt"));
+});
 
 test("발행한 원고 수에 맞게 홈, 검색, 태그와 RSS를 표시", () => {
   const count = readdirSync("src/posts").filter(name => name.endsWith(".md")).length;

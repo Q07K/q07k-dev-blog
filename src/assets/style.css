@@ -9,6 +9,7 @@
   --chip: #f6f4f2;
   --accent: #b74c27;
   --tint: #fff0e7;
+  --icon-stroke: 1.75;
   font-family: "Pretendard Variable", system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -37,7 +38,7 @@ button, input { background: none; color: inherit; border: 0; font: inherit; padd
 button { cursor: pointer; display: grid; place-items: center; border-radius: 7px; width: 36px; height: 36px }
 button:hover { background: var(--chip) }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
-svg { display: block; flex-shrink: 0 }
+.ui-icon { display: block; flex-shrink: 0; stroke-width: var(--icon-stroke) }
 .wrap { width: min(1080px, 90%); margin-inline: auto }
 main { flex: 1 }
 .top { border-bottom: 1px solid var(--line) }
@@ -159,7 +160,7 @@ input:focus-visible { outline: 0 }
   .actions { margin-left: 12px; gap: 0 }
   .actions::before { display: none }
   .actions button { width: 31px }
-  .actions svg { width: 19px }
+  .actions .ui-icon { width: 19px; height: 19px }
   .hero { margin: 20px 0 30px; min-height: 0; height: clamp(348px, 84vw, 432px); aspect-ratio: auto; align-items: flex-start; border-radius: 14px }
   .hero::before { background-size: auto 57%; background-position: 93% bottom; mask-image: linear-gradient(transparent 42%, black 46%) }
   .intro { margin: 23px 0 0 6% }
@@ -168,7 +169,7 @@ input:focus-visible { outline: 0 }
   .prompt { font-size: 13px }
   .prompt b { font-size: 15px }
   .social { margin-top: 12px; gap: 16px; font-size: 13px }
-  .social svg { width: 15px }
+  .social .ui-icon { width: 15px; height: 15px }
   .heading { padding-bottom: 9px }
   .heading h2 { font-size: 22px }
   .heading h2 span { font-size: 17px }

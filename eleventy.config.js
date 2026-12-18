@@ -1,5 +1,6 @@
 import markdownIt from "markdown-it";
 import anchor from "markdown-it-anchor";
+import { iconPaths } from "./icons.js";
 import site from "./src/_data/site.js";
 
 const base = new URL(site.url);
@@ -8,6 +9,8 @@ const day = value => new Date(value).toISOString().slice(0, 10);
 
 export default function (config) {
   config.addPassthroughCopy("src/assets");
+  config.addPassthroughCopy({ "node_modules/lucide-static/LICENSE": "licenses/lucide.txt" });
+  config.addFilter("iconPaths", iconPaths);
   const fonts = "node_modules/pretendard/dist";
   config.addPassthroughCopy({
     [`${fonts}/web/variable/pretendardvariable-dynamic-subset.css`]: "fonts/pretendard.css",

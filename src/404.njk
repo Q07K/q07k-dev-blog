@@ -6,7 +6,8 @@ permalink: 404.html
 noindex: true
 eleventyExcludeFromCollections: true
 ---
+{% from "icons.njk" import icon %}
 <section class="reading">
   <h1>{{ title }}</h1>
-  <a class="back" href="{{ '/' | url }}">← 전체 글 보기</a>
+  <a class="back" href="{{ '/' | url }}">{{ icon("back", 16) }} 전체 글 보기</a>
 </section>
